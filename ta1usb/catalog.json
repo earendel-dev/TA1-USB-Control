@@ -1,0 +1,958 @@
+{
+  "tmksetcwbits": {
+    "return": "void",
+    "params": [
+      {
+        "name": "set-control",
+        "native": "tmkSetControl",
+        "type": "u16"
+      }
+    ],
+    "description": "Run tmksetcwbits",
+    "linux": true
+  },
+  "tmkclrcwbits": {
+    "return": "void",
+    "params": [
+      {
+        "name": "clr-control",
+        "native": "tmkClrControl",
+        "type": "u16"
+      }
+    ],
+    "description": "Run tmkclrcwbits",
+    "linux": true
+  },
+  "tmkgetcwbits": {
+    "return": "u16",
+    "params": [],
+    "description": "Read tmkgetcwbits",
+    "linux": true
+  },
+  "tmkgetmode": {
+    "return": "u16",
+    "params": [],
+    "description": "Read tmkgetmode",
+    "linux": true
+  },
+  "tmkdefdac": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "value",
+        "native": "dacValue",
+        "type": "i32"
+      }
+    ],
+    "description": "Set the DAC configuration (Windows)",
+    "linux": false
+  },
+  "bcreset": {
+    "return": "i32",
+    "params": [],
+    "description": "Switch the device to bus controller mode",
+    "linux": true
+  },
+  "bcdefirqmode": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "irq-mode",
+        "native": "bcIrqMode",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure bcdefirqmode",
+    "linux": true
+  },
+  "bcgetirqmode": {
+    "return": "u16",
+    "params": [],
+    "description": "Read bcgetirqmode",
+    "linux": true
+  },
+  "bcgetmaxbase": {
+    "return": "u16",
+    "params": [],
+    "description": "Read bcgetmaxbase",
+    "linux": true
+  },
+  "bcdefbase": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBasePC",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure bcdefbase",
+    "linux": true
+  },
+  "bcgetbase": {
+    "return": "u16",
+    "params": [],
+    "description": "Read bcgetbase",
+    "linux": true
+  },
+  "bcputw": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "native": "bcAddr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "native": "bcData",
+        "type": "u16"
+      }
+    ],
+    "description": "Write bcputw",
+    "linux": true
+  },
+  "bcgetw": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "addr",
+        "native": "bcAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Read bcgetw",
+    "linux": true
+  },
+  "bcgetansw": {
+    "return": "u32",
+    "params": [
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Read bcgetansw",
+    "linux": true
+  },
+  "bcdefbus": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "bus",
+        "native": "bcBus",
+        "type": "u16"
+      }
+    ],
+    "description": "Select bus A or B",
+    "linux": true
+  },
+  "bcgetbus": {
+    "return": "u16",
+    "params": [],
+    "description": "Read bcgetbus",
+    "linux": true
+  },
+  "bcstart": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBase",
+        "type": "u16"
+      },
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Start a single exchange from the selected base",
+    "linux": true
+  },
+  "bcstartx": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBase",
+        "type": "u16"
+      },
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Start an exchange or message chain",
+    "linux": true
+  },
+  "bcdeflink": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBase",
+        "type": "u16"
+      },
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Set the next base in a message chain",
+    "linux": true
+  },
+  "bcgetlink": {
+    "return": "u32",
+    "params": [],
+    "description": "Read bcgetlink",
+    "linux": true
+  },
+  "bcstop": {
+    "return": "u16",
+    "params": [],
+    "description": "Stop the bus controller message chain",
+    "linux": true
+  },
+  "bcgetstate": {
+    "return": "u32",
+    "params": [],
+    "description": "Read bcgetstate",
+    "linux": true
+  },
+  "rtreset": {
+    "return": "i32",
+    "params": [],
+    "description": "Switch the device to remote terminal mode",
+    "linux": true
+  },
+  "rtdefirqmode": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "irq-mode",
+        "native": "rtIrqMode",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure rtdefirqmode",
+    "linux": true
+  },
+  "rtgetirqmode": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetirqmode",
+    "linux": true
+  },
+  "rtdefmode": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "mode",
+        "native": "rtMode",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure rtdefmode",
+    "linux": true
+  },
+  "rtgetmode": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetmode",
+    "linux": true
+  },
+  "rtgetmaxpage": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetmaxpage",
+    "linux": true
+  },
+  "rtdefpage": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "page",
+        "native": "rtPage",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure rtdefpage",
+    "linux": true
+  },
+  "rtgetpage": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetpage",
+    "linux": true
+  },
+  "rtdefpagepc": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "page",
+        "native": "rtPagePC",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure rtdefpagepc",
+    "linux": true
+  },
+  "rtdefpagebus": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "page",
+        "native": "rtPageBus",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure rtdefpagebus",
+    "linux": true
+  },
+  "rtgetpagepc": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetpagepc",
+    "linux": true
+  },
+  "rtgetpagebus": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetpagebus",
+    "linux": true
+  },
+  "rtdefaddress": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "address",
+        "native": "rtAddress",
+        "type": "u16"
+      }
+    ],
+    "description": "Set the remote terminal address (0 to 30)",
+    "linux": true
+  },
+  "rtgetaddress": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetaddress",
+    "linux": true
+  },
+  "rtdefsubaddr": {
+    "return": "void",
+    "params": [
+      {
+        "name": "dir",
+        "native": "rtDir",
+        "type": "u16"
+      },
+      {
+        "name": "sub-addr",
+        "native": "rtSubAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Select the remote terminal direction and subaddress",
+    "linux": true
+  },
+  "rtgetsubaddr": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetsubaddr",
+    "linux": true
+  },
+  "rtputw": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "native": "rtAddr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "native": "rtData",
+        "type": "u16"
+      }
+    ],
+    "description": "Write rtputw",
+    "linux": true
+  },
+  "rtgetw": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "addr",
+        "native": "rtAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Read rtgetw",
+    "linux": true
+  },
+  "rtsetanswbits": {
+    "return": "void",
+    "params": [
+      {
+        "name": "set-control",
+        "native": "rtSetControl",
+        "type": "u16"
+      }
+    ],
+    "description": "Run rtsetanswbits",
+    "linux": true
+  },
+  "rtclranswbits": {
+    "return": "void",
+    "params": [
+      {
+        "name": "clr-control",
+        "native": "rtClrControl",
+        "type": "u16"
+      }
+    ],
+    "description": "Run rtclranswbits",
+    "linux": true
+  },
+  "rtgetanswbits": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetanswbits",
+    "linux": true
+  },
+  "rtsetflag": {
+    "return": "void",
+    "params": [],
+    "description": "Run rtsetflag",
+    "linux": true
+  },
+  "rtclrflag": {
+    "return": "void",
+    "params": [],
+    "description": "Run rtclrflag",
+    "linux": true
+  },
+  "rtgetflag": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "dir",
+        "native": "rtDir",
+        "type": "u16"
+      },
+      {
+        "name": "sub-addr",
+        "native": "rtSubAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Read rtgetflag",
+    "linux": true
+  },
+  "rtputflag": {
+    "return": "void",
+    "params": [
+      {
+        "name": "dir",
+        "native": "rtDir",
+        "type": "u16"
+      },
+      {
+        "name": "sub-addr",
+        "native": "rtSubAddr",
+        "type": "u16"
+      },
+      {
+        "name": "flag",
+        "native": "rtFlag",
+        "type": "u16"
+      }
+    ],
+    "description": "Write rtputflag",
+    "linux": false
+  },
+  "rtgetstate": {
+    "return": "u16",
+    "params": [],
+    "description": "Read rtgetstate",
+    "linux": true
+  },
+  "rtbusy": {
+    "return": "u16",
+    "params": [],
+    "description": "Run rtbusy",
+    "linux": true
+  },
+  "rtlock": {
+    "return": "void",
+    "params": [
+      {
+        "name": "dir",
+        "native": "rtDir",
+        "type": "u16"
+      },
+      {
+        "name": "sub-addr",
+        "native": "rtSubAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Run rtlock",
+    "linux": true
+  },
+  "rtunlock": {
+    "return": "void",
+    "params": [],
+    "description": "Run rtunlock",
+    "linux": true
+  },
+  "rtgetcmddata": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "bus-command",
+        "native": "rtBusCommand",
+        "type": "u16"
+      }
+    ],
+    "description": "Read rtgetcmddata",
+    "linux": true
+  },
+  "rtputcmddata": {
+    "return": "void",
+    "params": [
+      {
+        "name": "bus-command",
+        "native": "rtBusCommand",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "native": "rtData",
+        "type": "u16"
+      }
+    ],
+    "description": "Write rtputcmddata",
+    "linux": true
+  },
+  "mtreset": {
+    "return": "i32",
+    "params": [],
+    "description": "Switch the device to monitor mode",
+    "linux": true
+  },
+  "mtgetsw": {
+    "return": "u16",
+    "params": [],
+    "description": "Read mtgetsw",
+    "linux": true
+  },
+  "rtenable": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "enable",
+        "native": "rtEnable",
+        "type": "u16"
+      }
+    ],
+    "description": "Enable, disable, or query the remote terminal",
+    "linux": true
+  },
+  "tmktimer": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "timer-ctrl",
+        "native": "TimerCtrl",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure the hardware timer",
+    "linux": true
+  },
+  "tmkgettimer": {
+    "return": "u32",
+    "params": [],
+    "description": "Read tmkgettimer",
+    "linux": true
+  },
+  "tmkgettimerl": {
+    "return": "u32",
+    "params": [],
+    "description": "Read tmkgettimerl",
+    "linux": true,
+    "linux_return": "u16"
+  },
+  "bcgetmsgtime": {
+    "return": "u32",
+    "params": [],
+    "description": "Read bcgetmsgtime",
+    "linux": true
+  },
+  "rtgetmsgtime": {
+    "return": "u32",
+    "params": [],
+    "description": "Read rtgetmsgtime",
+    "linux": true
+  },
+  "tmkgethwver": {
+    "return": "u16",
+    "params": [],
+    "description": "Read the hardware version",
+    "linux": true
+  },
+  "tmkgetevtime": {
+    "return": "u32",
+    "params": [],
+    "description": "Read tmkgetevtime",
+    "linux": true,
+    "linux_usb": false
+  },
+  "tmkswtimer": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "timer-ctrl",
+        "native": "tmkTimerCtrl",
+        "type": "u16"
+      }
+    ],
+    "description": "Configure the software timer",
+    "linux": true,
+    "linux_usb": false
+  },
+  "tmkgetswtimer": {
+    "return": "u32",
+    "params": [],
+    "description": "Read tmkgetswtimer",
+    "linux": true,
+    "linux_usb": false
+  },
+  "tmktimeout": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "time-out",
+        "native": "tmkTimeOut",
+        "type": "u16"
+      }
+    ],
+    "description": "Set the response word timeout",
+    "linux": true
+  },
+  "rtgap": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "gap",
+        "native": "Gap",
+        "type": "u16"
+      }
+    ],
+    "description": "Set the remote terminal gap or read it with GET_RT_GAP",
+    "linux": false
+  },
+  "tmkreadsn": {
+    "return": "i32",
+    "params": [],
+    "description": "Read the TA1-USB serial number",
+    "linux": true
+  },
+  "bcgetblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "length",
+        "type": "u16"
+      }
+    ],
+    "description": "Read a block of bus controller words",
+    "linux": true,
+    "special": "block"
+  },
+  "bcputblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "type": "words"
+      }
+    ],
+    "description": "Write a block of bus controller words",
+    "linux": true,
+    "special": "block"
+  },
+  "rtgetblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "length",
+        "type": "u16"
+      }
+    ],
+    "description": "Read a block of remote terminal words",
+    "linux": true,
+    "special": "block"
+  },
+  "rtputblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "type": "words"
+      }
+    ],
+    "description": "Write a block of remote terminal words",
+    "linux": true,
+    "special": "block"
+  },
+  "rtgetflags": {
+    "return": "void",
+    "params": [
+      {
+        "name": "dir",
+        "type": "u16"
+      },
+      {
+        "name": "flag-min",
+        "type": "u16"
+      },
+      {
+        "name": "flag-max",
+        "type": "u16"
+      }
+    ],
+    "description": "Read remote terminal subaddress flag words",
+    "linux": true,
+    "special": "flags"
+  },
+  "rtputflags": {
+    "return": "void",
+    "params": [
+      {
+        "name": "dir",
+        "type": "u16"
+      },
+      {
+        "name": "flag-min",
+        "type": "u16"
+      },
+      {
+        "name": "flag-max",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "type": "words"
+      }
+    ],
+    "description": "Write remote terminal subaddress flag words",
+    "linux": true,
+    "special": "flags"
+  },
+  "tmkgetdac": {
+    "return": "i32",
+    "params": [],
+    "description": "Read the DAC value and mode (Windows)",
+    "linux": false,
+    "special": "dac"
+  },
+  "mtdefirqmode": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "irq-mode",
+        "native": "bcIrqMode",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Configure bcdefirqmode",
+    "linux": true,
+    "alias": "bcdefirqmode"
+  },
+  "mtgetirqmode": {
+    "return": "u16",
+    "params": [],
+    "description": "Monitor: Read bcgetirqmode",
+    "linux": true,
+    "alias": "bcgetirqmode"
+  },
+  "mtgetmaxbase": {
+    "return": "u16",
+    "params": [],
+    "description": "Monitor: Read bcgetmaxbase",
+    "linux": true,
+    "alias": "bcgetmaxbase"
+  },
+  "mtdefbase": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBasePC",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Configure bcdefbase",
+    "linux": true,
+    "alias": "bcdefbase"
+  },
+  "mtgetbase": {
+    "return": "u16",
+    "params": [],
+    "description": "Monitor: Read bcgetbase",
+    "linux": true,
+    "alias": "bcgetbase"
+  },
+  "mtputw": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "native": "bcAddr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "native": "bcData",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Write bcputw",
+    "linux": true,
+    "alias": "bcputw"
+  },
+  "mtgetw": {
+    "return": "u16",
+    "params": [
+      {
+        "name": "addr",
+        "native": "bcAddr",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Read bcgetw",
+    "linux": true,
+    "alias": "bcgetw"
+  },
+  "mtputblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "data",
+        "type": "words"
+      }
+    ],
+    "description": "Monitor: Write a block of bus controller words",
+    "linux": true,
+    "special": "block",
+    "alias": "bcputblk"
+  },
+  "mtgetblk": {
+    "return": "void",
+    "params": [
+      {
+        "name": "addr",
+        "type": "u16"
+      },
+      {
+        "name": "length",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Read a block of bus controller words",
+    "linux": true,
+    "special": "block",
+    "alias": "bcgetblk"
+  },
+  "mtstartx": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBase",
+        "type": "u16"
+      },
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Start an exchange or message chain",
+    "linux": true,
+    "alias": "bcstartx"
+  },
+  "mtdeflink": {
+    "return": "i32",
+    "params": [
+      {
+        "name": "base",
+        "native": "bcBase",
+        "type": "u16"
+      },
+      {
+        "name": "ctrl-code",
+        "native": "bcCtrlCode",
+        "type": "u16"
+      }
+    ],
+    "description": "Monitor: Set the next base in a message chain",
+    "linux": true,
+    "alias": "bcdeflink"
+  },
+  "mtgetlink": {
+    "return": "u32",
+    "params": [],
+    "description": "Monitor: Read bcgetlink",
+    "linux": true,
+    "alias": "bcgetlink"
+  },
+  "mtstop": {
+    "return": "u16",
+    "params": [],
+    "description": "Monitor: Stop the bus controller message chain",
+    "linux": true,
+    "alias": "bcstop"
+  },
+  "mtgetstate": {
+    "return": "u32",
+    "params": [],
+    "description": "Monitor: Read bcgetstate",
+    "linux": true,
+    "alias": "bcgetstate"
+  },
+  "mtgetmsgtime": {
+    "return": "u32",
+    "params": [],
+    "description": "Monitor: Read bcgetmsgtime",
+    "linux": true,
+    "alias": "bcgetmsgtime"
+  }
+}

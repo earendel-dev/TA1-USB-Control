@@ -1,0 +1,51 @@
+TA1-USB SP / GL generator
+
+1. Open the Generator tab and select channel 1 (bus A) or 2 (bus B).
+2. Enter the command word at address 0.
+3. Use a fill value or set the 32 data words at addresses 1–32 individually.
+4. Set SP and press GL.
+5. Use Stop generator to stop.
+
+The app opens with the preset command word 0x0AA0 and fill 0x8000.
+The fill presets are 0x8000, 0x7FFF, 0x0000, 0xFFFF, 0x5555, 0xAAAA.
+Choose a preset to fill the table, or enter a custom hexadecimal value and use
+the fill button. The command word is passed through as entered.
+
+The equivalent sequence in the vendor utility is shown below.
+
+    BF 0 0 0820
+    BF 1 32 AAAA
+    SP 10000
+    GL
+
+This writes 33 words to base 0 using control code SC 0000 (DATA_BC_RT).
+The SDK writes two blocks, one word at address 0 and 32 words at addresses 1–32.
+The command word and control code determine the bus message format. With other
+SC formats, the buffer can hold a second command word or a mode data word at
+address 1. See figure 1 in the Elcus tmkguide.pdf for the applicable layout.
+SP is the host delay after exchange completion. The app preset is 10,000 µs.
+The Elcus utility starts with SP 0. The adapter generates the Manchester
+waveform, sync, and parity.
+
+This CLI example runs 100 simulated exchanges.
+
+    python -m ta1usb --backend demo GL --channel 1 --command-word 0820 --fill AAAA --sp 10000 --count 100
+
+Use --data with 32 hexadecimal words for individual values. --first-word
+is an alias for --command-word. --control accepts one to four binary digits
+as in Elcus SC. Use 10 for DATA_RT_RT and 1010 or 0xA for DATA_RT_RT_BRCST.
+SDK names such as DATA_BC_RT_BRCST are also accepted.
+With --count 0, Ctrl+C stops generation. Demo mode simulates standalone BC
+exchange buffer layouts and uses synthetic response words.
+
+The Python client keeps the generator running between requests.
+
+    from ta1usb import Client
+
+    with Client(device=0, backend="demo") as adapter:
+        adapter.execute("generator-start", channel=1, first_word="0820", fill="AAAA", sp=10000)
+        print(adapter.execute("generator-status"))
+        adapter.execute("generator-stop")
+
+See examples/generator_from_python.py for a complete example. See README.md
+for SDK setup before using the native backend.

@@ -1,0 +1,8 @@
+[
+  {"command": "rtreset"},
+  {"command": "rtdefaddress", "params": {"address": 5}},
+  {"command": "rtdefsubaddr", "params": {"dir": "RT_TRANSMIT", "sub-addr": 1}},
+  {"command": "rtputblk", "params": {"addr": 0, "data": [4660, 43981]}},
+  {"command": "rtenable", "params": {"enable": "RT_ENABLE"}},
+  {"command": "rtgetblk", "params": {"addr": 0, "length": 2}}
+]

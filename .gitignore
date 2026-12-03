@@ -1,0 +1,29 @@
+# Local environments, generated files, and user settings.
+__pycache__/
+*.pyc
+*.log
+gui-settings.ini
+.pytest_cache/
+/.venv/
+/build/
+/dist/
+*.egg-info/
+
+# Local Python and Qt builds are packaged as release assets.
+/runtime/
+/wheelhouse/
+
+# The original vendor archives cover these legacy SDK disk contents.
+/vendor/sdk/ta1-usb_disk/DOC/
+/vendor/sdk/ta1-usb_disk/Linux/
+/vendor/sdk/ta1-usb_disk/readme.txt
+/vendor/sdk/ta1-usb_disk/Windows/BIN/
+/vendor/sdk/ta1-usb_disk/Windows/Driver/
+/vendor/sdk/ta1-usb_disk/Windows/SOURCE/
+/vendor/sdk/ta1-usb_disk/Windows/UPDATE/
+/vendor/sdk/ta1-usb_disk/Windows/readme.txt
+
+# Local vendor manuals, old screenshots, and workstation test output.
+/docs/*.pdf
+/docs/GUI-*.png
+/docs/test-results-*.txt

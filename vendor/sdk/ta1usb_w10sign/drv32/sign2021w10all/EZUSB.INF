@@ -1,0 +1,69 @@
+[Version]
+Signature="$CHICAGO$"
+Class=USB
+ClassGuid={36FC9E60-c465-11cf-8056-444553540000}
+provider=%Cypress%
+; LayoutFile=layout.inf
+CatalogFile=ezusb.cat
+DriverVer=11/03/2011,0.0.1.9
+
+[SourceDisksNames]
+1 = "ELCUS Install Disk",Disk1,,
+
+[SourceDisksFiles]
+ezusb.sys = 1,,
+
+[Manufacturer]
+%Cypress%=Cypress
+
+[Cypress]
+%USB\VID_28F0&PID_0005.DeviceDesc%=EZUSB.Dev, USB\VID_28F0&PID_0005
+%USB\VID_04B4&PID_8613.DeviceDesc%=EZUSB.Dev, USB\VID_04B4&PID_8613
+
+[PreCopySection]
+HKR,,NoSetupUI,,1
+
+[DestinationDirs]
+EZUSB.Files.Ext = 10,System32\Drivers
+;EZUSB.Files.Inf = 10,INF
+
+[EZUSB.Dev]
+CopyFiles=EZUSB.Files.Ext
+;, EZUSB.Files.Inf
+AddReg=EZUSB.AddReg
+
+[EZUSB.Dev.NT]
+; copyfiles commented out for Win2K to avoid user intervention during install
+CopyFiles=EZUSB.Files.Ext
+; , EZUSB.Files.Inf
+AddReg=EZUSB.AddReg
+
+[EZUSB.Dev.NT.Services]
+Addservice = EZUSB, 0x00000002, EZUSB.AddService
+
+[EZUSB.AddService]
+DisplayName    = %EZUSB.SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 2                  ; SERVICE_AUTO_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %10%\System32\Drivers\ezusb.sys
+LoadOrderGroup = Base
+
+[EZUSB.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,ezusb.sys
+
+[EZUSB.Files.Ext]
+ezusb.sys
+
+;[EZUSB.Files.Inf]
+;ezusb.Inf
+
+;---------------------------------------------------------------;
+
+[Strings]
+Cypress="Elcus Electronic Company"
+USB\VID_28F0&PID_0005.DeviceDesc="TA1-USB"
+USB\VID_04B4&PID_8613.DeviceDesc="TA1-USB"
+
+EZUSB.SvcDesc="Elcus General Purpose USB Driver (ezusb.sys)"

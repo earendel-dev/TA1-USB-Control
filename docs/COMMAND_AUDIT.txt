@@ -1,0 +1,58 @@
+SDK command audit — November 25, 2026
+
+The original audit checked 90 commands and aliases, 317 Windows constants,
+and 298 Linux constants against WDMTMKv2.h and ltmk.h. It also checked the
+shared CLI, GUI, and Python implementations of the generator, single exchanges,
+remote-terminal configuration, and streaming monitor.
+
+That audit led to six corrections.
+
+1. tmkgettimerl uses a 16-bit unsigned result on Linux and a DWORD on Windows USB.
+2. rt-config calls rtdefmode(0) after reset so data subaddresses 1–30 work with
+   ordinary command words. The SDK starts in RT_HBIT_MODE.
+3. Data and flag subaddresses use 1–30. BC blocks support 0–64 words, RT blocks
+   support 0–32 words, and both enforce buffer bounds. Reversed flag ranges
+   produce an empty read or write, as specified in the SDK manual.
+4. A single exchange recognizes interrupt 2 as an exceptional completion even
+   when the event result code is zero.
+5. capture --count limits output when a monitor read returns a batch.
+6. generator-start accepts the same default command word as generate and GL.
+
+The Linux header and shared library expose tmkgetevtime, tmkswtimer, and
+tmkgetswtimer. The SDK returns TMK_BAD_NUMBER for USB devices in these calls.
+The application reports that limitation before invoking them.
+
+The BF 0 0, BF 1 32, SP 10000, GL sequence follows TMK.C. SC values follow SDK
+DATA_* and CTRL_* constants. The stream parser reads the status, high and low
+timer words, and data from the record format described in MT_Func.pdf.
+
+Vendor references used in the audit
+- Windows/INCLUDE/WDMTMKv2.h for USB typedefs and constants.
+- include/ltmk.h and include/ltmk.c from the Linux update for USB signatures.
+- DOC/tmkref.pdf for block operations, subaddresses, and flag ranges.
+- DOC/tmkguide.pdf page 30 for RT_HBIT_MODE and rtdefmode.
+- DOC/MT_Func.pdf for streaming monitor records.
+- Windows/SOURCE/tmk/TMK.C for buffer fill, pause, and repeat behavior.
+
+The original audit test run passed 30 tests on Ubuntu/WSLg and 28 on Windows
+with two Linux-specific skips. It covered simulator behavior, mocked Windows
+USB calls, and the Linux SDK ABI. Physical bus measurements were pending.
+
+BC and RT sequence review
+
+- tmkguide.pdf pp. 17–19 and figure 1 (p. 38) give command-word fields,
+  control codes and RAM offsets for formats 1 (BC to RT), 2 (RT to BC) and
+  7 (BC broadcast). Interrupt 1 reports normal completion with result zero;
+  interrupt 2 reports an exceptional completion. Single exchanges use bcstart.
+  tmkref.pdf p. 11 documents bcstop for chains started with bcstartx. The
+  application uses bcreset if the start call fails or a single exchange's
+  completion cannot be confirmed.
+- tmkguide.pdf p. 31 states that a repeated RT reset preserves the enable state
+  and that defining the address enables an RT. The application disables an
+  existing RT before resetting it and writes the new payload before defining
+  the address. The Linux SDK implements address-triggered enabling in
+  tmknllusb.c, rtdefaddress_usb.
+- MT_Func.pdf p. 1 defines the stream record as a status word, the high and
+  low timer words, and a block whose length is in status bits 15 through 10.
+  The simulator uses the native record decoder and keeps the two timer words
+  within their 16-bit ranges.

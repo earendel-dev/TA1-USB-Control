@@ -1,0 +1,5 @@
+* text=auto
+*.cmd text eol=crlf
+*.sh text eol=lf
+assets/fonts/OFL.txt text eol=lf
+vendor/** -text

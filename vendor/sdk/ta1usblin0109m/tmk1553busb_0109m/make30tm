@@ -1,0 +1,4 @@
+rm -f Makefile
+ln Makefile26t Makefile
+make -C /lib/modules/`uname -r`/build M=$PWD modules
+rm -f -r -v Makefile .*.cmd *.o *.mod.c *.mod Module.markers Module.symvers Modules.symvers modules.order .cache.mk .tmp_versions
